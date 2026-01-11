@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMR (Basal Metabolic Rate)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-fire"></i> Kalkulator BMR</h1>
+                <p class="subtitle">Hitung Basal Metabolic Rate (BMR) dan Kebutuhan Kalori Harian Anda</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="main-content">
+                <!-- Bagian Input Data -->
+                <div class="input-section card">
+                    <h2><i class="fas fa-user-circle"></i> Data Diri</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender"><i class="fas fa-venus-mars"></i> Jenis Kelamin</label>
+                            <div class="gender-selector">
+                                <div class="gender-option active" data-value="male">
+                                    <i class="fas fa-male"></i>
+                                    <span>Laki-laki</span>
+                                </div>
+                                <div class="gender-option" data-value="female">
+                                    <i class="fas fa-female"></i>
+                                    <span>Perempuan</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="gender" value="male">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age"><i class="fas fa-birthday-cake"></i> Usia</label>
+                            <div class="input-container">
+                                <input type="number" id="age" value="25" min="15" max="100">
+                                <span class="input-unit">tahun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight"><i class="fas fa-weight"></i> Berat Badan</label>
+                            <div class="input-container">
+                                <input type="number" id="weight" value="70" min="30" max="200">
+                                <span class="input-unit">kg</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="height"><i class="fas fa-ruler-vertical"></i> Tinggi Badan</label>
+                            <div class="input-container">
+                                <input type="number" id="height" value="170" min="100" max="250">
+                                <span class="input-unit">cm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity"><i class="fas fa-running"></i> Tingkat Aktivitas</label>
+                        <div class="activity-selector">
+                            <select id="activity">
+                                <option value="1.2">Sedentary (jarang/sedikit olahraga)</option>
+                                <option value="1.375">Lightly active (olahraga ringan 1-3 hari/minggu)</option>
+                                <option value="1.55">Moderately active (olahraga sedang 3-5 hari/minggu)</option>
+                                <option value="1.725">Very active (olahraga berat 6-7 hari/minggu)</option>
+                                <option value="1.9">Extra active (olahraga sangat berat & pekerjaan fisik)</option>
+                            </select>
+                            <i class="fas fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+
+                    <button id="calculate-btn" class="btn-primary">
+                        <i class="fas fa-calculator"></i> Hitung BMR
+                    </button>
+                </div>
+
+                <!-- Bagian Hasil -->
+                <div class="result-section card">
+                    <h2><i class="fas fa-chart-bar"></i> Hasil Perhitungan</h2>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>BMR Anda</h3>
+                            </div>
+                            <div class="result-value" id="bmr-result">0</div>
+                            <p class="result-label">Kalori/hari saat istirahat total</p>
+                            <div class="result-desc">
+                                Kalori yang dibutuhkan tubuh untuk fungsi dasar
+                            </div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-header">
+                                <i class="fas fa-bolt"></i>
+                                <h3>Kalori Harian</h3>
+                            </div>
+                            <div class="result-value" id="calorie-result">0</div>
+                            <p class="result-label">Kalori/hari dengan aktivitas</p>
+                            <div class="result-desc">
+                                Kebutuhan kalori berdasarkan tingkat aktivitas
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info BMR -->
+                    <div class="info-box">
+                        <div class="info-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Penjelasan BMR</h3>
+                        </div>
+                        <p><strong>BMR (Basal Metabolic Rate)</strong> adalah jumlah kalori yang dibakar oleh tubuh saat istirahat total (24 jam) untuk menjaga fungsi dasar seperti pernapasan, sirkulasi darah, dan regenerasi sel.</p>
+                        
+                        <div class="formula-box">
+                            <h4><i class="fas fa-calculator"></i> Rumus yang Digunakan:</h4>
+                            <div class="formula-item">
+                                <span class="formula-title">Untuk Pria:</span>
+                                <code>BMR = 88.362 + (13.397 × berat) + (4.799 × tinggi) - (5.677 × usia)</code>
+                            </div>
+                            <div class="formula-item">
+                                <span class="formula-title">Untuk Wanita:</span>
+                                <code>BMR = 447.593 + (9.247 × berat) + (3.098 × tinggi) - (4.330 × usia)</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Anggota Kelompok -->
+            <div class="team-section card">
+                <h2><i class="fas fa-users"></i> Anggota Kelompok</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-info">
+                            <h3>RIDHWAN HAFIZH ALHADY</h3>
+                            <p class="member-nim">NIM: K3523065</p>
+                            <p class="member-role">Frontend Developer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-info">
+                            <h3></h3>
+                            <p class="member-nim"></p>
+                            <p class="member-role"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="member-info">
+                            <h3></h3>
+                            <p class="member-nim"></p>
+                            <p class="member-role"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p><i class="fas fa-calendar-alt"></i> Deadline: 13 November 2025</p>
+                <p class="copyright">© 2025 Kalkulator BMR - Tugas Kelompok</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
